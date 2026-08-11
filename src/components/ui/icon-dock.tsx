@@ -1,5 +1,6 @@
 import {
   SiFacebook,
+  SiInstagram,
   SiUpwork,
   SiYoutube,
   SiX,
@@ -28,6 +29,7 @@ const BRAND_COLORS = {
   x: '#000000',
   linkedin: '#0A66C2',
   upwork: '#14A800',
+  instagram: '#E4405F',
 } as const;
 
 // Google Business Profile - Map Pin Mark
@@ -80,6 +82,11 @@ const socials: DockLink[] = [
     title: 'LinkedIn',
     href: 'https://www.linkedin.com/',
     icon: <FaLinkedin className={ICON_CLASS} style={{ color: BRAND_COLORS.linkedin }} />,
+  },
+  {
+    title: 'Instagram',
+    href: 'https://www.instagram.com/',
+    icon: <SiInstagram className={ICON_CLASS} style={{ color: BRAND_COLORS.instagram }} />,
   },
 ];
 
