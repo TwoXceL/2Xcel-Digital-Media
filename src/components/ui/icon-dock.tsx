@@ -83,15 +83,17 @@ const socials: DockLink[] = [
   },
 ];
 
-const allLinks = [...gigSites, { title: 'divider', href: '', icon: null }, ...socials];
-
 // The 3 links kept in the persistent top toolbar  content showcase (LinkedIn,
 // YouTube) plus a local-trust signal (Google Business). Everything else
 // (gig sites, Facebook, Yelp, X) lives in the footer's full dock instead,
 // so the fixed top bar doesn't compete with the hero on every scroll position.
-const primaryLinks = socials.filter((s) =>
-  ['LinkedIn', 'YouTube', 'Google Business Profile'].includes(s.title)
-);
+const PRIMARY_TITLES = ['LinkedIn', 'YouTube', 'Google Business Profile'];
+const primaryLinks = socials.filter((s) => PRIMARY_TITLES.includes(s.title));
+
+// Footer's "full" dock shows everything NOT already in the top toolbar, so
+// no icon appears twice across the page.
+const footerSocials = socials.filter((s) => !PRIMARY_TITLES.includes(s.title));
+const allLinks = [...gigSites, { title: 'divider', href: '', icon: null }, ...footerSocials];
 
 function renderLinks(links: DockLink[]) {
   return links.map((item, idx) =>
