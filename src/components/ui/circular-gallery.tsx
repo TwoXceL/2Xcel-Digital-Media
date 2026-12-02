@@ -19,6 +19,9 @@ export interface GalleryItem {
   /** Optional video source. When set, the panel auto-plays this (muted, looping)
    *  instead of the still image. `photo.url` is used as the poster/fallback. */
   video?: string;
+  /** Optional YouTube video/Short ID. Panel displays `photo.url` with a play button,
+   *  and clicking opens a full-screen YouTube embed in the lightbox. */
+  youtubeId?: string;
 }
 
 // Define the props for the CircularGallery component
@@ -163,13 +166,13 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                 <div
                   className={cn(
                     "relative w-full h-full rounded-2xl shadow-2xl overflow-hidden group border border-white/10 bg-black/40 backdrop-blur-lg",
-                    item.video && "cursor-pointer hover:border-brand-orange/50"
+                    (item.video || item.youtubeId) && "cursor-pointer hover:border-brand-orange/50"
                   )}
-                  onClick={item.video ? () => setActiveItem(item) : undefined}
-                  role={item.video ? "button" : undefined}
-                  tabIndex={item.video ? 0 : undefined}
-                  onKeyDown={item.video ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveItem(item); } } : undefined}
-                  aria-label={item.video ? `Play ${item.common} with sound` : undefined}
+                  onClick={(item.video || item.youtubeId) ? () => setActiveItem(item) : undefined}
+                  role={(item.video || item.youtubeId) ? "button" : undefined}
+                  tabIndex={(item.video || item.youtubeId) ? 0 : undefined}
+                  onKeyDown={(item.video || item.youtubeId) ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveItem(item); } } : undefined}
+                  aria-label={(item.video || item.youtubeId) ? `Play ${item.common} with sound` : undefined}
                 >
                   {item.video ? (
                     <video
@@ -196,8 +199,8 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
-                  {/* Play-with-sound badge (video panels only) */}
-                  {item.video && (
+                  {/* Play-with-sound badge (video & YouTube panels) */}
+                  {(item.video || item.youtubeId) && (
                     <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
                       <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-black/50 backdrop-blur-md border border-white/30 flex items-center justify-center opacity-90 group-hover:opacity-100 group-hover:scale-110 group-hover:bg-brand-orange/80 transition-all duration-300 shadow-xl">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="white" className="ml-1">
@@ -216,7 +219,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                       {item.binomial}
                     </em>
                     <p className="text-[9px] sm:text-[10px] font-mono tracking-widest text-brand-orange uppercase font-semibold mt-1">
-                      {item.video ? 'Ad by' : 'Photo by'} {item.photo.by}
+                      {(item.video || item.youtubeId) ? 'Ad by' : 'Photo by'} {item.photo.by}
                     </p>
                   </div>
                 </div>
@@ -226,14 +229,14 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
         </div>
       </div>
 
-      {/* Lightbox player  click a video panel to watch full-size with sound */}
-      {activeItem && activeItem.video && createPortal(
+      {/* Lightbox player — click a video or YouTube panel to watch full-size with sound */}
+      {activeItem && (activeItem.video || activeItem.youtubeId) && createPortal(
         <div
           className="fixed inset-0 z-[300] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-8 animate-fadeIn"
           onClick={() => setActiveItem(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={`${activeItem.common}  video player`}
+          aria-label={`${activeItem.common} — video player`}
         >
           <button
             onClick={() => setActiveItem(null)}
@@ -246,20 +249,35 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           </button>
 
           <div
-            className="relative w-full max-w-4xl flex flex-col gap-4"
+            className={cn(
+              "relative w-full flex flex-col gap-4",
+              activeItem.youtubeId ? "max-w-md items-center" : "max-w-4xl"
+            )}
             onClick={(e) => e.stopPropagation()}
           >
-            <video
-              src={activeItem.video}
-              poster={activeItem.photo.url || undefined}
-              controls
-              autoPlay
-              loop
-              playsInline
-              preload="metadata"
-              className="w-full rounded-2xl shadow-2xl border border-white/10 bg-black max-h-[78vh]"
-            />
-            <div className="flex flex-col gap-0.5 px-1">
+            {activeItem.youtubeId ? (
+              <div className="w-full aspect-[9/16] max-h-[78vh] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                <iframe
+                  src={`https://www.youtube.com/embed/${activeItem.youtubeId}?autoplay=1&rel=0`}
+                  title={activeItem.common}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              </div>
+            ) : (
+              <video
+                src={activeItem.video}
+                poster={activeItem.photo.url || undefined}
+                controls
+                autoPlay
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full rounded-2xl shadow-2xl border border-white/10 bg-black max-h-[78vh]"
+              />
+            )}
+            <div className="flex flex-col gap-0.5 px-1 w-full">
               <h3 className="text-lg sm:text-xl font-black text-white tracking-tight">{activeItem.common}</h3>
               <em className="text-xs sm:text-sm italic text-gray-300 font-light">{activeItem.binomial}</em>
               <p className="text-[10px] font-mono tracking-widest text-brand-orange uppercase font-semibold mt-1">

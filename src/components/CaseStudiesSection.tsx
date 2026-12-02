@@ -40,6 +40,17 @@ const accordionItems = [
 const galleryData: GalleryItem[] = [
   // --- Real AI ad creatives (added one at a time) ---
   {
+    common: 'Firing Voicemail',
+    binomial: '2XceL AI Voice Agents · Satirical Ad',
+    youtubeId: '2HRhhLiRopQ',
+    photo: {
+      url: '/videos/firing-voicemail-thumb.webp',
+      text: 'Firing Voicemail — 2XceL 3-Tier AI Voice Agents satirical ad',
+      pos: 'center',
+      by: '2XceL Digital Media'
+    }
+  },
+  {
     common: 'Make Your Money Move',
     binomial: 'EQ Bank · Digital Banking',
     video: '/videos/eq-bank-ad.mp4',
