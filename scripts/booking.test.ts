@@ -6,7 +6,7 @@ import path from 'node:path';
 import test, { beforeEach } from 'node:test';
 
 process.chdir(fs.mkdtempSync(path.join(os.tmpdir(), '2xcel-booking-')));
-const { consultationSlots, findSlot } = await import('../src/services/consultationSlots');
+const { callerTime, consultationSlots, findSlot } = await import('../src/services/consultationSlots');
 const { executeElliotTool } = await import('../src/services/elliotAgent');
 
 let requests: { path: string; headers: any; body: any }[] = [];
@@ -47,6 +47,22 @@ test('late evening in Red Deer still counts as today, and weekends are never off
   const slots = consultationSlots(new Date('2026-01-09T05:00:00Z'), []); // Thursday 10 PM
   assert.equal(slots[0].dateLabelFull, 'Friday, January 9');
   assert.ok(slots.every((s) => !['saturday', 'sunday'].includes(s.weekdayFull)));
+});
+
+test('a caller elsewhere hears the time on their own clock', async () => {
+  assert.equal(callerTime('2026-12-24T15:00:00.000Z', 'America/Toronto'), 'Thursday, December 24 at 10:00 AM Eastern Time');
+  assert.equal(callerTime('2026-12-24T15:00:00.000Z', 'Toronto'), undefined);
+  assert.equal(callerTime('2026-12-24T15:00:00.000Z'), undefined);
+  const { toolResult } = await executeElliotTool('check_calendar_availability', { callerTimeZone: 'America/Toronto' });
+  const [slot] = (toolResult as any).availableSlots;
+  assert.equal(slot.callerTime, callerTime(slot.slotIso, 'America/Toronto'));
+});
+
+test('a time given in another zone is never booked as Alberta Time', () => {
+  const open = consultationSlots(new Date('2026-01-05T18:00:00Z'), []);
+  assert.equal(findSlot(open, 'Tuesday, January 6 at 1:00 PM Eastern Time'), undefined);
+  assert.equal(findSlot(open, 'January 6 at 1 pm EST'), undefined);
+  assert.ok(findSlot(open, 'January 6 at 1 pm'));
 });
 
 test('a busy time hides every slot it touches, and only those', () => {

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { dataPath } from './dataPath';
 import { isAddOnService } from './addOnServices';
-import { consultationSlots, findSlot, SLOT_MINUTES, type ConsultationSlot } from './consultationSlots';
+import { callerTime, consultationSlots, findSlot, SLOT_MINUTES, type ConsultationSlot } from './consultationSlots';
 import { createMeeting, getBusyTimes, isMacroConfigured, saveMacroContact } from './macro';
 
 /**
@@ -584,7 +584,7 @@ async function loadOpenSlots(): Promise<ConsultationSlot[]> {
 const CALENDAR_DOWN_MESSAGE =
   'The calendar cannot be read right now, so do NOT say any time is open or booked. Ask which day and time suits them, then call book_discovery_call to pass it on as a request, and tell them the team will confirm by email.';
 
-export async function checkCalendarAvailability(preferredDayOrTime?: string) {
+export async function checkCalendarAvailability(preferredDayOrTime?: string, callerTimeZone?: string) {
   let allSlots: ConsultationSlot[];
   try {
     allSlots = await loadOpenSlots();
@@ -694,6 +694,7 @@ export async function checkCalendarAvailability(preferredDayOrTime?: string) {
     availableSlots: filtered.slice(0, 14).map((s) => ({
       slotIso: s.slotIso,
       displaySlot: s.displaySlot,
+      callerTime: callerTime(s.slotIso, callerTimeZone),
     })),
     calendarOpenDaysOverview,
     totalOpenSlotsInNext14Days: allSlots.length,
@@ -708,6 +709,7 @@ export interface BookCallInput {
   preferredSlot: string;
   projectFocus: string;
   phone?: string;
+  callerTimeZone?: string;
 }
 
 const slotsBeingBooked = new Set<string>();
@@ -762,6 +764,7 @@ export async function bookDiscoveryCall(input: BookCallInput) {
       guestEmail: attendeeEmail,
     });
     recordMeeting(input, slot.displaySlot, 'CONFIRMED', event.meetingUrl);
+    const theirTime = callerTime(slot.slotIso, input.callerTimeZone);
     return {
       success: true as const,
       bookingId: event.id,
@@ -771,7 +774,7 @@ export async function bookDiscoveryCall(input: BookCallInput) {
       displaySlot: slot.displaySlot,
       projectFocus: input.projectFocus.trim(),
       meetingUrl: event.meetingUrl,
-      message: `Booked: ${slot.displaySlot} for ${attendeeName}. A calendar invite is going to ${attendeeEmail}. No text message was sent.`,
+      message: `Booked: ${slot.displaySlot}${theirTime ? ` (${theirTime} for the caller)` : ''} for ${attendeeName}. A calendar invite is going to ${attendeeEmail}. No text message was sent.`,
     };
   } catch (err: any) {
     console.error('[Calendar] Booking not confirmed:', err?.message || err);

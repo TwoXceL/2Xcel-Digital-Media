@@ -82,6 +82,11 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
           description:
             'Optional specific date, day of the week, or time of day the caller prefers (for example, "Friday", "Nov 13", "morning", "afternoon", or "2:00 PM").',
         },
+        callerTimeZone: {
+          type: Type.STRING,
+          description:
+            'Time zone name for the city the caller is in, when it is outside Alberta (for example, "America/Toronto" or "America/Vancouver").',
+        },
       },
     },
   },
@@ -112,6 +117,11 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
         projectFocus: {
           type: Type.STRING,
           description: 'What the caller wants to discuss on the call, in simple terms.',
+        },
+        callerTimeZone: {
+          type: Type.STRING,
+          description:
+            'Time zone name for the city the caller is in, when it is outside Alberta (for example, "America/Toronto" or "America/Vancouver").',
         },
         phone: {
           type: Type.STRING,
@@ -474,7 +484,8 @@ export async function executeElliotTool(
 
     case 'check_calendar_availability': {
       const result = await checkCalendarAvailability(
-        args.preferredDayOrTime ? String(args.preferredDayOrTime) : undefined
+        args.preferredDayOrTime ? String(args.preferredDayOrTime) : undefined,
+        args.callerTimeZone ? String(args.callerTimeZone) : undefined
       );
       return { toolResult: result };
     }
@@ -486,6 +497,7 @@ export async function executeElliotTool(
         companyName: String(args.companyName || 'Client'),
         preferredSlot: String(args.preferredSlot || ''),
         projectFocus: String(args.projectFocus || '30-Minute Consultation'),
+        callerTimeZone: args.callerTimeZone ? String(args.callerTimeZone) : undefined,
         phone: args.phone ? String(args.phone) : undefined,
       });
       if (!result.success) return { toolResult: result };

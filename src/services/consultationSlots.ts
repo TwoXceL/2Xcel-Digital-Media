@@ -64,9 +64,24 @@ export function consultationSlots(now: Date, busy: Interval[]): ConsultationSlot
   return slots;
 }
 
+/** The same moment on the caller's own clock, or undefined when the zone is missing or not a real one. */
+export function callerTime(slotIso: string, timeZone?: string): string | undefined {
+  if (!timeZone) return undefined;
+  try {
+    return new Date(slotIso).toLocaleString('en-US', {
+      timeZone, weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'longGeneric',
+    });
+  } catch {
+    return undefined;
+  }
+}
+
+const OTHER_ZONE = /\b(eastern|central|pacific|atlantic|newfoundland|[ecpn][sd]?t|a[sd]t|utc|gmt)\b/;
+
 /** The open slot a caller chose. Needs a month, a day and a time, so an unclear answer never books a guess. */
 export function findSlot(open: ConsultationSlot[], chosen: string): ConsultationSlot | undefined {
   const text = chosen.trim().toLowerCase();
+  if (OTHER_ZONE.test(text)) return undefined; // 1 PM Eastern must never be booked as 1 PM Alberta
   const time = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b/);
   const date = text.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/);
   return open.find((s) => {
