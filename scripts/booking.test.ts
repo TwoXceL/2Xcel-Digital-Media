@@ -53,13 +53,13 @@ test('a busy time hides every slot it touches, and only those', () => {
   const now = new Date('2026-01-05T18:00:00Z');
   const open = consultationSlots(now, [{ start: '2026-01-06T17:15:00Z', end: '2026-01-06T18:00:00Z' }]); // 10:15 to 11:00
   const tuesday = open.filter((s) => s.dayOfMonth === 6).map((s) => s.timeLabel);
-  assert.ok(!tuesday.includes('10:00 AM MST') && !tuesday.includes('10:30 AM MST'));
-  assert.ok(tuesday.includes('9:30 AM MST') && tuesday.includes('11:00 AM MST'));
+  assert.ok(!tuesday.includes('10:00 AM Alberta Time') && !tuesday.includes('10:30 AM Alberta Time'));
+  assert.ok(tuesday.includes('9:30 AM Alberta Time') && tuesday.includes('11:00 AM Alberta Time'));
 });
 
 test('an unclear time never matches a slot', () => {
   const open = consultationSlots(new Date('2026-01-05T18:00:00Z'), []);
-  assert.equal(findSlot(open, 'Tuesday, January 6th at 1 pm')?.displaySlot, 'Tuesday, January 6 at 1:00 PM MST');
+  assert.equal(findSlot(open, 'Tuesday, January 6th at 1 pm')?.displaySlot, 'Tuesday, January 6 at 1:00 PM Alberta Time');
   for (const unclear of ['', 'tomorrow', 'Tuesday at 1 PM', 'January 6', 'January 6 at 1:15 PM', 'January 6 at 8 PM']) {
     assert.equal(findSlot(open, unclear), undefined, unclear);
   }

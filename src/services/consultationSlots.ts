@@ -46,7 +46,7 @@ export function consultationSlots(now: Date, busy: Interval[]): ConsultationSlot
       const end = start + SLOT_MINUTES * 60 * 1000;
       if (taken.some(([from, to]) => from < end && to > start)) continue;
 
-      const timeLabel = `${Math.floor(hour) % 12 || 12}:${hour % 1 ? '30' : '00'} ${hour < 12 ? 'AM' : 'PM'} MST`;
+      const timeLabel = `${Math.floor(hour) % 12 || 12}:${hour % 1 ? '30' : '00'} ${hour < 12 ? 'AM' : 'PM'} Alberta Time`;
       slots.push({
         slotIso: new Date(start).toISOString(),
         displaySlot: `${dateLabelFull} at ${timeLabel}`,
@@ -72,7 +72,7 @@ export function findSlot(open: ConsultationSlot[], chosen: string): Consultation
   return open.find((s) => {
     if (s.slotIso.toLowerCase() === text) return true;
     if (!time || !date) return false;
-    const wanted = `${Number(time[1])}:${time[2] || '00'} ${time[3].toUpperCase()}M MST`;
+    const wanted = `${Number(time[1])}:${time[2] || '00'} ${time[3].toUpperCase()}M Alberta Time`;
     return s.timeLabel === wanted && s.monthFull.startsWith(date[1]) && s.dayOfMonth === Number(date[2]);
   });
 }

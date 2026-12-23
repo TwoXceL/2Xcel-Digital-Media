@@ -123,9 +123,9 @@ async function generateElliotTurnWithFallback(
  */
 function sanitizeSpokenReplyForPlainEnglish(rawText: string): string {
   let text = rawText
-    .replace(/\bEastern Standard Time\b/gi, 'Mountain Standard Time')
-    .replace(/\bEastern Time\b/gi, 'Mountain Standard Time')
-    .replace(/\b(EST|EDT)\b/g, 'MST')
+    .replace(/\bEastern Standard Time\b/gi, 'Alberta Time')
+    .replace(/\bEastern Time\b/gi, 'Alberta Time')
+    .replace(/\b(EST|EDT)\b/g, 'Alberta Time')
     .replace(/\bsend(ing)? (out )?a (video|camera|film) crew\b/gi, 'create your video ads using AI video production')
     .replace(/\bsub-second\b/gi, 'fast')
     .replace(/\brecurring software seat fees\b/gi, 'monthly software fees')

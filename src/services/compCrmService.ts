@@ -472,7 +472,7 @@ export async function saveLeadToCompCrm(input: SaveLeadInput) {
   }
 
   let nextSingleQuestionHint =
-    'Confirm their details warmly, and offer to get a 30-minute consultation call scheduled in Mountain Standard Time so we can map out the exact scope.';
+    'Confirm their details warmly, and offer to get a 30-minute consultation call scheduled in Alberta Time so we can map out the exact scope.';
 
   if (!contact.projectRequirements) {
     nextSingleQuestionHint = `THE WARM PIVOT (NO INTERROGATION): Acknowledge their name warmly ("Great to meet you, ${contact.name}.") and immediately pivot to discovering how you can help them: "What kind of project or digital solution are you looking into today?" Do NOT ask for a last name, phone number, email, or business name right now.`;
@@ -591,7 +591,7 @@ export async function checkCalendarAvailability(preferredDayOrTime?: string) {
   } catch (err: any) {
     console.error('[Calendar] Could not read open times:', err?.message || err);
     return {
-      timezone: 'Mountain Standard Time (MST - Red Deer, Alberta)',
+      timezone: 'Alberta Time (Red Deer, Alberta)',
       calendarReachable: false,
       matchedDateSummary: CALENDAR_DOWN_MESSAGE,
       availableSlots: [],
@@ -614,7 +614,7 @@ export async function checkCalendarAvailability(preferredDayOrTime?: string) {
 
   let filtered = allSlots;
   let matchedDateSummary =
-    'Showing the next available 30-minute consultation openings in Mountain Standard Time (MST - Red Deer, Alberta).';
+    'Showing the next available 30-minute consultation openings in Alberta Time (Red Deer, Alberta).';
 
   if (preferredDayOrTime && preferredDayOrTime.trim()) {
     // Normalize ordinals like "13th" -> "13", "1st" -> "1"
@@ -678,17 +678,17 @@ export async function checkCalendarAvailability(preferredDayOrTime?: string) {
     if (candidates.length > 0) {
       filtered = candidates;
       const uniqueDates = Array.from(new Set(candidates.map((c) => c.dateLabelFull)));
-      matchedDateSummary = `Open 30-minute consultation times found for ${uniqueDates.join(' and ')} in Mountain Standard Time (MST): ${candidates
+      matchedDateSummary = `Open 30-minute consultation times found for ${uniqueDates.join(' and ')} in Alberta Time: ${candidates
         .slice(0, 10)
         .map((c) => c.displaySlot)
         .join('; ')}.`;
     } else {
-      matchedDateSummary = `No exact match found for "${preferredDayOrTime}" within our 14-day booking window. We schedule up to 2 weeks in advance in Mountain Standard Time (MST). Here are our open dates over the next 2 weeks.`;
+      matchedDateSummary = `No exact match found for "${preferredDayOrTime}" within our 14-day booking window. We schedule up to 2 weeks in advance in Alberta Time. Here are our open dates over the next 2 weeks.`;
     }
   }
 
   return {
-    timezone: 'Mountain Standard Time (MST - Red Deer, Alberta)',
+    timezone: 'Alberta Time (Red Deer, Alberta)',
     calendarReachable: true,
     matchedDateSummary,
     availableSlots: filtered.slice(0, 14).map((s) => ({
@@ -697,7 +697,7 @@ export async function checkCalendarAvailability(preferredDayOrTime?: string) {
     })),
     calendarOpenDaysOverview,
     totalOpenSlotsInNext14Days: allSlots.length,
-    note: 'All consultations are 30-minute consultations in Mountain Standard Time (MST - Red Deer, Alberta). We book up to 14 days (2 weeks) in advance.',
+    note: 'All consultations are 30-minute consultations in Alberta Time (Red Deer, Alberta). We book up to 14 days (2 weeks) in advance.',
   };
 }
 
@@ -1304,7 +1304,7 @@ export async function issueFastActionVoucher(input: IssueFastActionVoucherInput)
       weekday: 'short',
       month: 'short',
       day: 'numeric',
-    }) + ' (MST)';
+    }) + ' (Alberta Time)';
 
   const deliveryMethod: 'SMS' | 'EMAIL' | 'ORDER_APPLIED' =
     input.deliveryPreference || (finalPhone ? 'SMS' : 'EMAIL');

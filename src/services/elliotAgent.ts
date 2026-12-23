@@ -73,7 +73,7 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
   {
     name: 'check_calendar_availability',
     description:
-      'Checks open 30-minute consultation times on the 2XceL Digital Media calendar (Monday through Friday, 9:00 AM to 5:00 PM Mountain Standard Time, MST - Red Deer, Alberta) up to 14 days in advance. Call this tool whenever a caller asks about dates or times to book a call.',
+      'Checks open 30-minute consultation times on the 2XceL Digital Media calendar (Monday through Friday, 9:00 AM to 5:00 PM Alberta Time, Red Deer) up to 14 days in advance. Call this tool whenever a caller asks about dates or times to book a call.',
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -88,7 +88,7 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
   {
     name: 'book_discovery_call',
     description:
-      'Books a 30-minute consultation call on the calendar in Mountain Standard Time (MST - Red Deer, Alberta) and emails the caller an invite. It is booked ONLY when the result says success true. Otherwise follow the message in the result and never tell the caller they are booked.',
+      'Books a 30-minute consultation call on the calendar in Alberta Time (Red Deer, Alberta) and emails the caller an invite. It is booked ONLY when the result says success true. Otherwise follow the message in the result and never tell the caller they are booked.',
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -107,7 +107,7 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
         preferredSlot: {
           type: Type.STRING,
           description:
-            'The chosen time, copied exactly from displaySlot in check_calendar_availability (for example, "Friday, November 13 at 1:00 PM MST"). Always include the month, day and time.',
+            'The chosen time, copied exactly from displaySlot in check_calendar_availability (for example, "Friday, November 13 at 1:00 PM Alberta Time"). Always include the month, day and time.',
         },
         projectFocus: {
           type: Type.STRING,
@@ -371,7 +371,7 @@ const KNOWLEDGE_CATALOG: Record<string, Record<string, unknown>> = {
   },
   guarantees: {
     section: 'Our Customer Promises & Direct Phone',
-    organization: '2XceL Digital Media (https://2xcel.net) - Red Deer, Alberta (MST)',
+    organization: '2XceL Digital Media (https://2xcel.net) - Red Deer, Alberta (Alberta Time)',
     directHotline: '(602) 699-5284',
     guarantees: [
       'Draft Copies Before Finalizing: You always get draft copies of your AI video ads, website, or assistant to review and approve before we finalize anything.',
@@ -398,7 +398,7 @@ const KNOWLEDGE_CATALOG: Record<string, Record<string, unknown>> = {
     q6_launch_timeline:
       'Once we have our kickoff call, it usually takes about 1 to 2 weeks to build, share draft copies for your approval, and finalize everything.',
     q7_get_started:
-      'We can set up a quick 30-minute consultation call right here in Mountain Standard Time, or I can take down your details one step at a time so our team can reach out.',
+      'We can set up a quick 30-minute consultation call right here in Alberta Time, or I can take down your details one step at a time so our team can reach out.',
   },
   lead_protocol: {
     section: 'One-Question-At-A-Time Lead Capture Steps',

@@ -364,7 +364,7 @@ export const InteractiveMediaStage: React.FC<InteractiveMediaStageProps> = ({
                         </div>
                         <div className="flex items-center justify-between text-sm">
                           <span className="text-[#DFDFE3]">Calendar Slot:</span>
-                          <span className="text-white font-bold font-mono-code">Thursday 10:00 AM MST Locked</span>
+                          <span className="text-white font-bold font-mono-code">Thursday 10:00 AM Alberta Time Locked</span>
                         </div>
                       </div>
                     </div>
