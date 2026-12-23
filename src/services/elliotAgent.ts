@@ -87,7 +87,7 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
   {
     name: 'book_discovery_call',
     description:
-      'Books a 30-minute consultation call on the calendar in Mountain Standard Time (MST - Red Deer, Alberta) and sends a confirmation to the caller.',
+      'Books a 30-minute consultation call on the calendar in Mountain Standard Time (MST - Red Deer, Alberta) and emails the caller an invite. It is booked ONLY when the result says success true. Otherwise follow the message in the result and never tell the caller they are booked.',
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -106,7 +106,7 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
         preferredSlot: {
           type: Type.STRING,
           description:
-            'The chosen date and time slot for the 30-minute consultation in Mountain Standard Time (for example, "Friday, November 13 at 1:00 PM MST").',
+            'The chosen time, copied exactly from displaySlot in check_calendar_availability (for example, "Friday, November 13 at 1:00 PM MST"). Always include the month, day and time.',
         },
         projectFocus: {
           type: Type.STRING,
@@ -114,7 +114,7 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
         },
         phone: {
           type: Type.STRING,
-          description: 'Caller phone number for text confirmation.',
+          description: 'Caller phone number.',
         },
       },
       required: [
@@ -129,7 +129,7 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
   {
     name: 'trigger_automated_followup',
     description:
-      'Sends a helpful text message or email summary to the caller with pricing or appointment details.',
+      'Saves a request for the team to text or email the caller pricing or appointment details. It does not send anything itself.',
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -309,6 +309,24 @@ const KNOWLEDGE_CATALOG: Record<string, Record<string, unknown>> = {
       },
     ],
   },
+  entry_level_and_assessments: {
+    section: 'Free Assessments & Lowest-Cost Ways to Start',
+    freeAssessments: [
+      'Website Health and Search Check: free at 2xcel.net/audit. Enter a website address for a quick first look at speed, security, and search readiness. The team goes over the findings on a consultation call.',
+      'Growth Calculator: free at 2xcel.net/roi-calculator. Put in your own numbers for an estimate, not a promise, of what missed leads may be costing.',
+      '30-Minute Consultation Call: a conversation about what they need and where to start.',
+    ],
+    entryLevelServices: [
+      'Website Voice & Chat Assistant: $1,249 setup + $199/month.',
+      'Social Media Starter Plan: $499/month, no setup fee.',
+      'Business Automations: $499/month, no setup fee.',
+      'Ad Management: $499/month + 12% of ad budget, no setup fee.',
+      'Starter Scoreboard: $999 setup + $349/month.',
+      'Starter AI Video Ad Pack: $1,949 one-time.',
+      '24/7 Inbound Phone Assistant: $1,999 setup + $349/month.',
+      'Custom Multi-Page Website: $3,499 one-time.',
+    ],
+  },
   digital_storefront: {
     section: 'Ready-to-Use Downloadable Guides & Templates',
     deliveryNote:
@@ -450,7 +468,7 @@ export async function executeElliotTool(
     }
 
     case 'check_calendar_availability': {
-      const result = checkCalendarAvailability(
+      const result = await checkCalendarAvailability(
         args.preferredDayOrTime ? String(args.preferredDayOrTime) : undefined
       );
       return { toolResult: result };
@@ -461,10 +479,11 @@ export async function executeElliotTool(
         attendeeName: String(args.attendeeName || 'Caller'),
         attendeeEmail: String(args.attendeeEmail || ''),
         companyName: String(args.companyName || 'Client'),
-        preferredSlot: String(args.preferredSlot || 'Next Available Slot'),
+        preferredSlot: String(args.preferredSlot || ''),
         projectFocus: String(args.projectFocus || '30-Minute Consultation'),
         phone: args.phone ? String(args.phone) : undefined,
       });
+      if (!result.success) return { toolResult: result };
       return {
         toolResult: result,
         visitorReceipt: {
@@ -492,7 +511,7 @@ export async function executeElliotTool(
         toolResult: result,
         visitorReceipt: {
           type: 'FOLLOWUP_SENT',
-          title: `${channel} Confirmation Sent`,
+          title: 'Follow-Up Requested',
           subtitle: `To ${result.recipientName} (${result.recipientContact})`,
           meta: String(args.summaryMessage || '').slice(0, 90),
           timestamp: now,

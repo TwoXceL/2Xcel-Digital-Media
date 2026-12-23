@@ -3,7 +3,7 @@
 const site = (process.argv[2] || 'https://2xcel.net').replace(/\/$/, '');
 const tries = Number(process.env.HEALTH_TRIES || 3);
 const waitMs = Number(process.env.HEALTH_WAIT_MS || 70_000); // longer than the minute the server reuses its answer
-const NAMES = { leadStorage: 'Lead storage', elliot: "Elliot's AI connection", calendar: 'Google Calendar', paypal: 'PayPal' };
+const NAMES = { leadStorage: 'Lead storage', elliot: "Elliot's AI connection", calendar: 'Macro calendar', paypal: 'PayPal' };
 
 const get = (path) => fetch(site + path, { signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'site-health-check' } });
 

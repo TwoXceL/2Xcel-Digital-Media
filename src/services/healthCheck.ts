@@ -1,6 +1,6 @@
 import fs from 'fs';
-import { pingCalendar } from './calendarController';
 import { dataPath } from './dataPath';
+import { pingMacroCalendar } from './macro';
 
 export type HealthReport = { ok: boolean; checkedAt: string; checks: Record<string, boolean> };
 
@@ -51,12 +51,12 @@ async function checkElliot() {
 
 let last: { at: number; report: Promise<HealthReport> } | null = null;
 
-/** Shared for a minute, so nobody can use the public address to flood PayPal or Google. */
+/** Shared for a minute, so nobody can use the public address to flood PayPal, Google or Macro. */
 export function getHealth(checkPayPal: () => Promise<unknown>): Promise<HealthReport> {
   if (!last || Date.now() - last.at > REUSE_MS) {
     last = {
       at: Date.now(),
-      report: runChecks({ leadStorage: checkLeadStorage, elliot: checkElliot, calendar: pingCalendar, paypal: checkPayPal }),
+      report: runChecks({ leadStorage: checkLeadStorage, elliot: checkElliot, calendar: pingMacroCalendar, paypal: checkPayPal }),
     };
   }
   return last.report;

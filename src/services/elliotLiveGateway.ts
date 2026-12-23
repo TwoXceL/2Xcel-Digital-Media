@@ -316,11 +316,11 @@ async function runElliotConversationTurn(
 
 export function attachElliotLiveGateway(app: express.Express, server: http.Server) {
   // Public calendar availability endpoint
-  app.get('/api/public/availability', rateLimit(60, 600), (req, res) => {
+  app.get('/api/public/availability', rateLimit(60, 600), async (req, res) => {
     try {
       const preferred =
         typeof req.query.preferred === 'string' ? req.query.preferred : undefined;
-      const availability = checkCalendarAvailability(preferred);
+      const availability = await checkCalendarAvailability(preferred);
       res.json(availability);
     } catch (err: any) {
       res.status(500).json({ error: formatFriendlyErrorMessage(err) });
@@ -357,8 +357,8 @@ export function attachElliotLiveGateway(app: express.Express, server: http.Serve
           projectFocus: projectRequirements,
           phone,
         });
-        res.json({
-          success: true,
+        res.status(booking.success ? 200 : 409).json({
+          success: booking.success,
           mode: 'BOOKING',
           booking,
         });
@@ -756,7 +756,7 @@ export function attachElliotLiveGateway(app: express.Express, server: http.Serve
                         receipt: visitorReceipt,
                       });
                       if (visitorReceipt.type === 'DISCOVERY_CALL_BOOKED') {
-                        lastActionSummary = `Your 30-minute consultation is confirmed for ${visitorReceipt.subtitle}. I have sent the calendar invite and confirmation over to your email. Is there anything else you'd like to ask before our call?`;
+                        lastActionSummary = `Your 30-minute consultation is confirmed for ${visitorReceipt.subtitle}. A calendar invite is on its way to your email. Is there anything else you'd like to ask before our call?`;
                       } else if (visitorReceipt.type === 'LEAD_REGISTERED') {
                         lastActionSummary = `I have your information saved for our team. What other questions can I answer for you?`;
                       }

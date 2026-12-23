@@ -9,6 +9,7 @@
     "start": "node dist/server.cjs",
     "preview": "node node_modules/vite/bin/vite.js preview",
     "lint": "node \"node_modules/typescript/bin/tsc\" --noEmit",
+    "test:booking": "node node_modules/tsx/dist/cli.mjs --test scripts/booking.test.ts",
     "test:security": "node node_modules/tsx/dist/cli.mjs --test scripts/security.test.ts",
     "crm:dev": "cd crm && bunx turbo run dev --filter=app --filter=api",
     "crm:dashboard": "cd crm/apps/app && bun run dev",

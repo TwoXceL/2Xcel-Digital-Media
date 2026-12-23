@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { dataPath } from './dataPath';
-import { bookAppointment, isGoogleCalendarConfigured } from './calendarController';
+import { consultationSlots, findSlot, SLOT_MINUTES, type ConsultationSlot } from './consultationSlots';
+import { createMeeting, getBusyTimes, isMacroConfigured, saveMacroContact } from './macro';
 
 /**
  * Comp AI CRM (https://github.com/trycompai/crm) Background Data Layer & Adapter
@@ -78,7 +79,7 @@ export interface DiscoveryMeeting {
   displaySlot: string;
   projectFocus: string;
   meetingUrl: string;
-  status: 'CONFIRMED' | 'RESCHEDULED';
+  status: 'CONFIRMED' | 'RESCHEDULED' | 'REQUESTED';
   createdAt: string;
 }
 
@@ -443,6 +444,10 @@ export async function saveLeadToCompCrm(input: SaveLeadInput) {
 
   writeDb(db);
 
+  if (normalizedEmail && isMacroConfigured()) {
+    void saveMacroContact(contact.name, normalizedEmail).catch((err) => console.error('[Macro] Contact not saved:', err?.message || err));
+  }
+
   // Sync to external trycompai/crm in the background if configured (non-blocking)
   void syncWithExternalCompCrm('/api/trpc/agent.ingestLead', {
     company,
@@ -568,127 +573,31 @@ export async function lookupCompCrmRecord(input: LookupCrmInput) {
   };
 }
 
-/**
- * Generates upcoming 30-minute consultation slots across a 14-calendar-day (2-week) window
- * in Mountain Standard Time (MST - Red Deer, Alberta, America/Edmonton) and filters out booked slots.
- */
-export function checkCalendarAvailability(preferredDayOrTime?: string) {
-  const db = readDb();
-  const bookedKeys = new Set(
-    db.meetings.flatMap((m) => [
-      m.scheduledSlotIso.trim().toLowerCase(),
-      m.displaySlot.trim().toLowerCase(),
-    ])
-  );
+/** Open consultation times over the next 14 days, from the real calendar. Throws when Macro cannot confirm them. */
+async function loadOpenSlots(): Promise<ConsultationSlot[]> {
+  const now = new Date();
+  const busy = await getBusyTimes(now, new Date(now.getTime() + 16 * 24 * 60 * 60 * 1000));
+  return consultationSlots(now, busy);
+}
 
-  const baseDate = new Date();
-  interface EnrichedSlot {
-    slotIso: string;
-    displaySlot: string;
-    shortDisplaySlot: string;
-    dateLabelFull: string;
-    dateLabelShort: string;
-    dayOfMonth: number;
-    weekdayFull: string;
-    weekdayShort: string;
-    monthFull: string;
-    monthShort: string;
-    timeLabel: string;
-    period: 'morning' | 'afternoon';
-    isNextWeek: boolean;
-    dayOffset: number;
-    timezone: string;
-  }
+const CALENDAR_DOWN_MESSAGE =
+  'The calendar cannot be read right now, so do NOT say any time is open or booked. Ask which day and time suits them, then call book_discovery_call to pass it on as a request, and tell them the team will confirm by email.';
 
-  const allSlots: EnrichedSlot[] = [];
-
-  // Look ahead 14 calendar days (2 weeks) so dates like next Friday (e.g. Friday, Nov 13) are visible,
-  // without booking months in advance.
-  for (let dayOffset = 1; dayOffset <= 14; dayOffset++) {
-    const d = new Date(baseDate);
-    d.setDate(baseDate.getDate() + dayOffset);
-    const dayOfWeek = d.getDay();
-    if (dayOfWeek === 0 || dayOfWeek === 6) continue; // Business days Mon-Fri
-
-    const weekdayFull = d
-      .toLocaleDateString('en-US', { weekday: 'long' })
-      .toLowerCase();
-    const weekdayShort = d
-      .toLocaleDateString('en-US', { weekday: 'short' })
-      .toLowerCase();
-    const monthFull = d
-      .toLocaleDateString('en-US', { month: 'long' })
-      .toLowerCase();
-    const monthShort = d
-      .toLocaleDateString('en-US', { month: 'short' })
-      .toLowerCase();
-    const dayOfMonth = d.getDate();
-
-    const dateLabelFull = d.toLocaleDateString('en-US', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-    });
-    const dateLabelShort = d.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-    });
-
-    const mstHours: Array<{
-      h: number;
-      m: number;
-      label: string;
-      period: 'morning' | 'afternoon';
-    }> = [
-      { h: 9, m: 0, label: '9:00 AM MST', period: 'morning' },
-      { h: 9, m: 30, label: '9:30 AM MST', period: 'morning' },
-      { h: 10, m: 0, label: '10:00 AM MST', period: 'morning' },
-      { h: 10, m: 30, label: '10:30 AM MST', period: 'morning' },
-      { h: 11, m: 0, label: '11:00 AM MST', period: 'morning' },
-      { h: 11, m: 30, label: '11:30 AM MST', period: 'morning' },
-      { h: 13, m: 0, label: '1:00 PM MST', period: 'afternoon' },
-      { h: 13, m: 30, label: '1:30 PM MST', period: 'afternoon' },
-      { h: 14, m: 0, label: '2:00 PM MST', period: 'afternoon' },
-      { h: 14, m: 30, label: '2:30 PM MST', period: 'afternoon' },
-      { h: 15, m: 0, label: '3:00 PM MST', period: 'afternoon' },
-      { h: 15, m: 30, label: '3:30 PM MST', period: 'afternoon' },
-      { h: 16, m: 0, label: '4:00 PM MST', period: 'afternoon' },
-      { h: 16, m: 30, label: '4:30 PM MST', period: 'afternoon' },
-    ];
-
-    for (const hr of mstHours) {
-      const slotDate = new Date(d);
-      slotDate.setHours(hr.h, hr.m, 0, 0);
-      const iso = slotDate.toISOString().slice(0, 16);
-      const displaySlot = `${dateLabelFull} at ${hr.label}`;
-      const shortDisplaySlot = `${dateLabelShort} at ${hr.label}`;
-
-      const isBooked =
-        bookedKeys.has(iso.toLowerCase()) ||
-        bookedKeys.has(displaySlot.toLowerCase()) ||
-        bookedKeys.has(shortDisplaySlot.toLowerCase());
-
-      if (!isBooked) {
-        allSlots.push({
-          slotIso: iso,
-          displaySlot,
-          shortDisplaySlot,
-          dateLabelFull,
-          dateLabelShort,
-          dayOfMonth,
-          weekdayFull,
-          weekdayShort,
-          monthFull,
-          monthShort,
-          timeLabel: hr.label,
-          period: hr.period,
-          isNextWeek: dayOffset > 5,
-          dayOffset,
-          timezone: 'America/Edmonton (MST - Red Deer, Alberta)',
-        });
-      }
-    }
+export async function checkCalendarAvailability(preferredDayOrTime?: string) {
+  let allSlots: ConsultationSlot[];
+  try {
+    allSlots = await loadOpenSlots();
+  } catch (err: any) {
+    console.error('[Calendar] Could not read open times:', err?.message || err);
+    return {
+      timezone: 'Mountain Standard Time (MST - Red Deer, Alberta)',
+      calendarReachable: false,
+      matchedDateSummary: CALENDAR_DOWN_MESSAGE,
+      availableSlots: [],
+      calendarOpenDaysOverview: [],
+      totalOpenSlotsInNext14Days: 0,
+      note: CALENDAR_DOWN_MESSAGE,
+    };
   }
 
   // Build a day-by-day summary of all open business days in the 14-day window
@@ -779,11 +688,11 @@ export function checkCalendarAvailability(preferredDayOrTime?: string) {
 
   return {
     timezone: 'Mountain Standard Time (MST - Red Deer, Alberta)',
+    calendarReachable: true,
     matchedDateSummary,
     availableSlots: filtered.slice(0, 14).map((s) => ({
       slotIso: s.slotIso,
       displaySlot: s.displaySlot,
-      timezone: s.timezone,
     })),
     calendarOpenDaysOverview,
     totalOpenSlotsInNext14Days: allSlots.length,
@@ -800,118 +709,114 @@ export interface BookCallInput {
   phone?: string;
 }
 
-export async function bookDiscoveryCall(input: BookCallInput) {
-  const db = readDb();
-  const now = new Date().toISOString();
+const slotsBeingBooked = new Set<string>();
 
-  // Normalize slot string to always reflect Mountain Standard Time (MST)
-  let normalizedSlot = input.preferredSlot
-    .trim()
-    .replace(/\b(EST|EDT|Eastern Time|Eastern)\b/gi, 'MST');
-  if (!/\b(MST|MDT|Mountain)\b/i.test(normalizedSlot)) {
-    normalizedSlot = `${normalizedSlot} MST`;
+/** Books the exact slot on the real calendar. Only `success: true` means the guest has an appointment. */
+export async function bookDiscoveryCall(input: BookCallInput) {
+  const attendeeName = input.attendeeName.trim();
+  const attendeeEmail = input.attendeeEmail.trim();
+  const notBooked = (reason: 'INVALID_EMAIL' | 'TIME_NOT_OPEN' | 'CALENDAR_UNAVAILABLE', message: string, openTimes: string[] = []) => ({
+    success: false as const,
+    reason,
+    openTimes,
+    message,
+  });
+
+  if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(attendeeEmail)) {
+    return notBooked('INVALID_EMAIL', 'NOT BOOKED. The email address is not valid. Ask them to repeat it, then try again.');
   }
 
-  // Also ensure lead is saved/updated in Comp AI CRM
   await saveLeadToCompCrm({
-    name: input.attendeeName,
+    name: attendeeName,
     companyName: input.companyName,
-    email: input.attendeeEmail,
+    email: attendeeEmail,
     phone: input.phone,
     projectRequirements: input.projectFocus,
     source: 'ELLIOT_VOICE_AGENT',
   });
 
-  // Reload DB after lead upsert
-  const updatedDb = readDb();
-  const contact = updatedDb.contacts.find(
-    (c) => c.email.toLowerCase() === input.attendeeEmail.trim().toLowerCase()
-  );
-  if (contact) {
+  let slot: ConsultationSlot | undefined;
+  try {
+    const open = await loadOpenSlots();
+    slot = findSlot(open, input.preferredSlot);
+    if (!slot || slotsBeingBooked.has(slot.slotIso)) {
+      return notBooked(
+        'TIME_NOT_OPEN',
+        'NOT BOOKED. That time is not open, or the date and time were not clear. Offer one of openTimes, or check another day.',
+        open.filter((s) => s !== slot).slice(0, 6).map((s) => s.displaySlot)
+      );
+    }
+    slotsBeingBooked.add(slot.slotIso);
+    const start = new Date(slot.slotIso);
+    const event = await createMeeting({
+      start,
+      end: new Date(start.getTime() + SLOT_MINUTES * 60 * 1000),
+      title: `Consultation: 2XceL Digital Media & ${attendeeName}`,
+      description: [
+        `Topic: ${input.projectFocus.trim()}`,
+        `Business: ${input.companyName.trim()}`,
+        input.phone && `Phone: ${input.phone.trim()}`,
+        'Booked with Elliot at 2xcel.net',
+      ].filter(Boolean).join('\n'),
+      guestEmail: attendeeEmail,
+    });
+    recordMeeting(input, slot.displaySlot, 'CONFIRMED', event.meetingUrl);
+    return {
+      success: true as const,
+      bookingId: event.id,
+      attendeeName,
+      companyName: input.companyName.trim(),
+      attendeeEmail,
+      displaySlot: slot.displaySlot,
+      projectFocus: input.projectFocus.trim(),
+      meetingUrl: event.meetingUrl,
+      message: `Booked: ${slot.displaySlot} for ${attendeeName}. A calendar invite is going to ${attendeeEmail}. No text message was sent.`,
+    };
+  } catch (err: any) {
+    console.error('[Calendar] Booking not confirmed:', err?.message || err);
+    recordMeeting(input, slot?.displaySlot || input.preferredSlot.trim(), 'REQUESTED');
+    return notBooked(
+      'CALENDAR_UNAVAILABLE',
+      'NOT BOOKED YET. The calendar did not confirm it. Tell them their request and preferred time are saved and the team will confirm by email. Do NOT say it is booked or that an invite was sent.'
+    );
+  } finally {
+    if (slot) slotsBeingBooked.delete(slot.slotIso);
+  }
+}
+
+function recordMeeting(input: BookCallInput, displaySlot: string, status: 'CONFIRMED' | 'REQUESTED', meetingUrl = '') {
+  const db = readDb();
+  const now = new Date().toISOString();
+  const contact = db.contacts.find((c) => c.email.toLowerCase() === input.attendeeEmail.trim().toLowerCase());
+  if (contact && status === 'CONFIRMED') {
     contact.leadStatus = 'DISCOVERY_BOOKED';
-    const deal = updatedDb.deals.find((d) => d.contactId === contact.id);
+    const deal = db.deals.find((d) => d.contactId === contact.id);
     if (deal) {
       deal.stage = 'DISCOVERY_SCHEDULED';
       deal.updatedAt = now;
     }
   }
-
-  const meetingId = `mtg_${Date.now().toString(36)}`;
-  const meeting: DiscoveryMeeting = {
-    id: meetingId,
+  db.meetings.push({
+    id: `mtg_${Date.now().toString(36)}`,
     contactId: contact?.id,
     attendeeName: input.attendeeName.trim(),
     attendeeEmail: input.attendeeEmail.trim(),
     companyName: input.companyName.trim(),
-    scheduledSlotIso: normalizedSlot,
-    displaySlot: normalizedSlot,
+    scheduledSlotIso: displaySlot,
+    displaySlot,
     projectFocus: input.projectFocus.trim(),
-    meetingUrl: `https://2xcel.net/consultation-${meetingId}`,
-    status: 'CONFIRMED',
+    meetingUrl,
+    status,
     createdAt: now,
-  };
-
-  updatedDb.meetings.push(meeting);
-  updatedDb.activities.push({
+  });
+  db.activities.push({
     id: `act_${Date.now().toString(36)}`,
     contactId: contact?.id,
     type: 'MEETING_BOOKED',
-    summary: `30-minute Strategy Consultation booked for ${meeting.attendeeName} (${meeting.companyName}) on ${meeting.displaySlot}.`,
+    summary: `Consultation ${status === 'CONFIRMED' ? 'booked' : 'REQUESTED, needs a reply,'} for ${input.attendeeName.trim()} (${input.companyName.trim()}): ${displaySlot}.`,
     createdAt: now,
   });
-
-  // Automatically record confirmation dispatch
-  const comm: CommunicationRecord = {
-    id: `comm_${Date.now().toString(36)}`,
-    contactId: contact?.id,
-    channel: input.phone ? 'SMS' : 'EMAIL',
-    recipient: input.phone || input.attendeeEmail,
-    subject: `2XceL Digital Media : 30-Minute Strategy Consultation Confirmed (${meeting.displaySlot})`,
-    message: `Confirmed 30-minute Strategy Consultation for ${meeting.attendeeName} (${meeting.companyName}) at ${meeting.displaySlot}. Link: ${meeting.meetingUrl}`,
-    status: 'DELIVERED',
-    sentAt: now,
-  };
-  updatedDb.communications.push(comm);
-
-  writeDb(updatedDb);
-
-  // Non-blocking background sync to external CRM
-  void syncWithExternalCompCrm('/api/trpc/agent.bookMeeting', {
-    meeting,
-    communication: comm,
-  }).catch((err) => console.warn('Background meeting sync warning:', err));
-
-  // Non-blocking background sync to Google Calendar if configured
-  void (async () => {
-    try {
-      if (isGoogleCalendarConfigured()) {
-        const dateMatch = normalizedSlot.match(/(\d{4}-\d{2}-\d{2})/);
-        const isoTime = dateMatch ? `${dateMatch[1]}T13:00:00` : new Date().toISOString();
-        await bookAppointment({
-          client_email: input.attendeeEmail,
-          client_name: input.attendeeName,
-          client_phone: input.phone,
-          slot_time: isoTime,
-          notes: `Discovery Call: ${input.projectFocus}. Attendee: ${input.attendeeName} (${input.companyName})`
-        });
-      }
-    } catch (gcalErr) {
-      console.warn('Google Calendar background sync warning:', gcalErr);
-    }
-  })();
-
-  return {
-    success: true,
-    bookingId: meeting.id,
-    attendeeName: meeting.attendeeName,
-    companyName: meeting.companyName,
-    attendeeEmail: meeting.attendeeEmail,
-    displaySlot: meeting.displaySlot,
-    projectFocus: meeting.projectFocus,
-    meetingUrl: meeting.meetingUrl,
-    confirmationChannel: comm.channel,
-    message: `30-minute Strategy Consultation confirmed for ${meeting.attendeeName} on ${meeting.displaySlot}. Calendar invite and confirmation sent to ${meeting.attendeeEmail}.`,
-  };
+  writeDb(db);
 }
 
 export interface FollowupInput {
@@ -934,7 +839,7 @@ export async function triggerAutomatedFollowup(input: FollowupInput) {
         ? '2XceL Digital Media Instant SMS'
         : '2XceL Digital Media : Custom Architecture & Scope Follow-Up',
     message: input.summaryMessage.trim(),
-    status: 'DELIVERED',
+    status: 'QUEUED',
     sentAt: now,
   };
 
@@ -942,7 +847,7 @@ export async function triggerAutomatedFollowup(input: FollowupInput) {
   db.activities.push({
     id: `act_${Date.now().toString(36)}`,
     type: 'FOLLOWUP_DISPATCHED',
-    summary: `Sent automated ${input.channel} follow-up to ${input.recipientName} (${input.recipientContact}).`,
+    summary: `${input.channel} follow-up requested, needs sending, for ${input.recipientName} (${input.recipientContact}).`,
     createdAt: now,
   });
 
@@ -954,8 +859,7 @@ export async function triggerAutomatedFollowup(input: FollowupInput) {
     channel: comm.channel,
     recipientName: input.recipientName,
     recipientContact: comm.recipient,
-    sentAt: comm.sentAt,
-    message: `Automated ${comm.channel} confirmation dispatched to ${input.recipientName} at ${comm.recipient}.`,
+    message: `Saved for the team to send. NOT sent yet: say the team will follow up, never that a text or email is on its way.`,
   };
 }
 
@@ -1471,7 +1375,7 @@ export async function issueFastActionVoucher(input: IssueFastActionVoucherInput)
         recipient: recipientTarget,
         subject: `Your 2XceL 10% Fast-Action Kickoff Credit (${uniqueCode})`,
         message: `Hi ${existingVoucher.recipientName}, here is your single-use 10% Fast-Action Kickoff Credit code: ${uniqueCode} for ${eligibility.matchedServiceName} (valid through ${expiresDisplay}). Savings: ${eligibility.tenPercentDiscountAmount} (${eligibility.netFirstPaymentAfterDiscount}).`,
-        status: 'DELIVERED',
+        status: 'QUEUED',
         sentAt: now.toISOString(),
       });
     }
@@ -1497,7 +1401,7 @@ export async function issueFastActionVoucher(input: IssueFastActionVoucherInput)
     discountPercent: 10,
     expiresDisplay: existingVoucher.expiresDisplay,
     deliveryMethod: existingVoucher.deliveryMethod,
-    message: `Single-use 10% Fast-Action Kickoff Voucher ${existingVoucher.code} is now locked in the CRM for ${existingVoucher.recipientName} on ${eligibility.matchedServiceName}. Standard initial deposit: ${eligibility.standardInitialDeposit}. 10% savings: ${eligibility.tenPercentDiscountAmount}. Net first payment due: ${eligibility.netFirstPaymentAfterDiscount}. (${eligibility.recurringMonthlyNote})`,
+    message: `Single-use 10% Fast-Action Kickoff Voucher ${existingVoucher.code} is now locked in the CRM for ${existingVoucher.recipientName} on ${eligibility.matchedServiceName}. Standard initial deposit: ${eligibility.standardInitialDeposit}. 10% savings: ${eligibility.tenPercentDiscountAmount}. Net first payment due: ${eligibility.netFirstPaymentAfterDiscount}. (${eligibility.recurringMonthlyNote}) Read the code out to them. It was NOT texted or emailed.`,
   };
 }
 

@@ -72,12 +72,6 @@ function getCalendarClient() {
   return google.calendar({ version: 'v3', auth: oauth2Client });
 }
 
-/** Throws when Google Calendar cannot be reached. The booking functions hide that failure from callers. */
-export async function pingCalendar(): Promise<void> {
-  if (!isGoogleCalendarConfigured()) throw new Error('Google Calendar is not set up');
-  await getCalendarClient().events.list({ calendarId: getGoogleConfig().calendarId, maxResults: 1 });
-}
-
 /**
  * Stores appointment locally when offline or before credentials are initialized
  */
