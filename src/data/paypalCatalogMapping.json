@@ -1,0 +1,386 @@
+[
+  {
+    "productId": "web-landing-starter-kit",
+    "title": "The Local Service High-Speed Landing Page Starter Kit",
+    "price": 97,
+    "agencyPrice": 197,
+    "paypalId": "PROD-5GK164119H587341S",
+    "createTime": "2026-10-24T02:40:00Z"
+  },
+  {
+    "productId": "web-lead-leak-audit-toolkit",
+    "title": "Website Conversion & Lead-Leak Self-Audit Toolkit",
+    "price": 47,
+    "agencyPrice": 97,
+    "paypalId": "PROD-4HL9822216550152H",
+    "createTime": "2026-10-24T02:40:01Z"
+  },
+  {
+    "productId": "web-agency-portal-theme",
+    "title": "React & Tailwind Agency Portfolio and Client Portal",
+    "price": 147,
+    "agencyPrice": 297,
+    "paypalId": "PROD-7WT64439DK852244G",
+    "createTime": "2026-10-24T02:40:01Z"
+  },
+  {
+    "productId": "web-core-vitals-checklist",
+    "title": "Core Web Vitals 95+ Performance & Technical SEO Checklist",
+    "price": 39,
+    "agencyPrice": 79,
+    "paypalId": "PROD-9R7819778F971490G",
+    "createTime": "2026-10-24T02:40:02Z"
+  },
+  {
+    "productId": "web-lead-engine-boilerplate",
+    "title": "Next.js & React Full-Stack B2B Lead Engine Boilerplate",
+    "price": 167,
+    "agencyPrice": 327,
+    "paypalId": "PROD-3E74537963948315G",
+    "createTime": "2026-10-24T02:40:02Z"
+  },
+  {
+    "productId": "web-saas-pricing-matrix-kit",
+    "title": "High-Converting SaaS Pricing & Feature Matrix Code Kit",
+    "price": 87,
+    "agencyPrice": 167,
+    "paypalId": "PROD-9YB0448392152032S",
+    "createTime": "2026-10-24T02:40:02Z"
+  },
+  {
+    "productId": "voice-appointment-script-matrix",
+    "title": "The 24/7 Appointment Booking Script & Objection Matrix",
+    "price": 79,
+    "agencyPrice": 179,
+    "paypalId": "PROD-85P28539TG198150L",
+    "createTime": "2026-10-24T02:40:03Z"
+  },
+  {
+    "productId": "voice-chatbot-lead-pack",
+    "title": "Website Chatbot Prompt & Lead Qualification Pack",
+    "price": 39,
+    "agencyPrice": 79,
+    "paypalId": "PROD-1K5719483K113140S",
+    "createTime": "2026-10-24T02:40:03Z"
+  },
+  {
+    "productId": "voice-receptionist-prompt-architecture",
+    "title": "Inbound Receptionist System Prompt Architecture",
+    "price": 127,
+    "agencyPrice": 247,
+    "paypalId": "PROD-6T6889150C452403L",
+    "createTime": "2026-10-24T02:40:04Z"
+  },
+  {
+    "productId": "voice-after-hours-escalation-flow",
+    "title": "After-Hours Call Routing & SMS Escalation Flow",
+    "price": 67,
+    "agencyPrice": 137,
+    "paypalId": "PROD-1AD5197666317002P",
+    "createTime": "2026-10-24T02:40:04Z"
+  },
+  {
+    "productId": "voice-outbound-sales-persona",
+    "title": "High-Ticket B2B Outbound Cold Calling Voice Persona",
+    "price": 147,
+    "agencyPrice": 287,
+    "paypalId": "PROD-3WY01096GL7900449",
+    "createTime": "2026-10-24T02:40:05Z"
+  },
+  {
+    "productId": "voice-multilingual-support-prompt",
+    "title": "Multi-Lingual Customer Support System Prompt Architecture",
+    "price": 97,
+    "agencyPrice": 197,
+    "paypalId": "PROD-5K430949PF0618059",
+    "createTime": "2026-10-24T02:40:05Z"
+  },
+  {
+    "productId": "prompt-master-agency-vault",
+    "title": "The Master Agency Prompt Engineering Vault (500+ Prompts)",
+    "price": 97,
+    "agencyPrice": 197,
+    "paypalId": "PROD-5TC9673217919500V",
+    "createTime": "2026-10-24T02:40:05Z"
+  },
+  {
+    "productId": "prompt-sales-copy-vsl-library",
+    "title": "High-Converting Sales Copywriting & VSL Prompt Library",
+    "price": 67,
+    "agencyPrice": 127,
+    "paypalId": "PROD-1M405051KY8555427",
+    "createTime": "2026-10-24T02:40:06Z"
+  },
+  {
+    "productId": "prompt-code-review-audit-pack",
+    "title": "AI Code Review, Refactoring & Security Audit Prompt Pack",
+    "price": 79,
+    "agencyPrice": 159,
+    "paypalId": "PROD-32C50851LT1502409",
+    "createTime": "2026-10-24T02:40:06Z"
+  },
+  {
+    "productId": "prompt-customer-research-matrix",
+    "title": "Customer Research, Persona Simulation & Objection Matrix",
+    "price": 59,
+    "agencyPrice": 119,
+    "paypalId": "PROD-6KG76290C2976123F",
+    "createTime": "2026-10-24T02:40:07Z"
+  },
+  {
+    "productId": "prompt-market-intelligence-teardown",
+    "title": "Executive Strategy, Market Intelligence & Competitive Teardown Prompts",
+    "price": 89,
+    "agencyPrice": 179,
+    "paypalId": "PROD-6VT47446NM247194W",
+    "createTime": "2026-10-24T02:40:07Z"
+  },
+  {
+    "productId": "prompt-technical-seo-entity-suite",
+    "title": "Technical SEO, Programmatic Content & Entity Optimization Prompt Suite",
+    "price": 77,
+    "agencyPrice": 149,
+    "paypalId": "PROD-5TJ90157N7401643W",
+    "createTime": "2026-10-24T02:40:07Z"
+  },
+  {
+    "productId": "social-carousel-figma-kit",
+    "title": "The B2B High-Contrast Carousel & Slide Deck Figma Kit",
+    "price": 47,
+    "agencyPrice": 97,
+    "paypalId": "PROD-12090633MC990793T",
+    "createTime": "2026-10-24T02:40:08Z"
+  },
+  {
+    "productId": "social-video-hook-vault",
+    "title": "The 365-Day Short-Form Video Hook Vault & Script Frameworks",
+    "price": 67,
+    "agencyPrice": 127,
+    "paypalId": "PROD-354384071L5602143",
+    "createTime": "2026-10-24T02:40:08Z"
+  },
+  {
+    "productId": "social-repurposing-sop-notion",
+    "title": "Multi-Channel Content Repurposing SOP & Notion Hub",
+    "price": 59,
+    "agencyPrice": 119,
+    "paypalId": "PROD-9GF264284D9076121",
+    "createTime": "2026-10-24T02:40:09Z"
+  },
+  {
+    "productId": "social-inbound-dm-playbook",
+    "title": "Inbound DM & Comment-to-Lead Social Playbook",
+    "price": 49,
+    "agencyPrice": 99,
+    "paypalId": "PROD-3P4163326T299780M",
+    "createTime": "2026-10-24T02:40:09Z"
+  },
+  {
+    "productId": "social-viral-linkedin-swipe-file",
+    "title": "Viral LinkedIn Authority Post Swipe File (100 Blueprints)",
+    "price": 57,
+    "agencyPrice": 117,
+    "paypalId": "PROD-0TX56206PH173424J",
+    "createTime": "2026-10-24T02:40:09Z"
+  },
+  {
+    "productId": "social-youtube-long-to-short-sop",
+    "title": "YouTube Long-to-Short Automated Video Editing Blueprint",
+    "price": 77,
+    "agencyPrice": 147,
+    "paypalId": "PROD-8U213310797473445",
+    "createTime": "2026-10-24T02:40:10Z"
+  },
+  {
+    "productId": "ads-creative-brief-testing-matrix",
+    "title": "Direct-Response Ad Creative Brief & Hook Testing Matrix",
+    "price": 97,
+    "agencyPrice": 197,
+    "paypalId": "PROD-6JK72171YH174610Y",
+    "createTime": "2026-10-24T02:40:10Z"
+  },
+  {
+    "productId": "ads-pre-flight-tracking-checklist",
+    "title": "Paid Ad Launchpad: Pre-Flight Tracking & Pixel Checklist",
+    "price": 49,
+    "agencyPrice": 99,
+    "paypalId": "PROD-65P4315658205071L",
+    "createTime": "2026-10-24T02:40:11Z"
+  },
+  {
+    "productId": "ads-ugc-scripting-blueprint",
+    "title": "UGC Video Ad Scripting Blueprint & Storyboards",
+    "price": 67,
+    "agencyPrice": 137,
+    "paypalId": "PROD-2Y765960R1074283R",
+    "createTime": "2026-10-24T02:40:11Z"
+  },
+  {
+    "productId": "ads-roas-recovery-calculator",
+    "title": "Ad Budget Scaling & ROAS Recovery Calculator",
+    "price": 79,
+    "agencyPrice": 159,
+    "paypalId": "PROD-2T017178M98280325",
+    "createTime": "2026-10-24T02:40:11Z"
+  },
+  {
+    "productId": "ads-tiktok-reels-hook-matrix",
+    "title": "Paid TikTok & Reels Hook Performance Matrix (50 Frameworks)",
+    "price": 69,
+    "agencyPrice": 139,
+    "paypalId": "PROD-9SR631328J991425P",
+    "createTime": "2026-10-24T02:40:12Z"
+  },
+  {
+    "productId": "ads-retargeting-angle-diversity-system",
+    "title": "Multi-Channel Ad Creative Retargeting & Angle Diversity System",
+    "price": 89,
+    "agencyPrice": 179,
+    "paypalId": "PROD-7DB126851E278452P",
+    "createTime": "2026-10-24T02:40:12Z"
+  },
+  {
+    "productId": "strategy-offer-architecture-simulator",
+    "title": "The Enterprise High-Ticket Offer Architecture Simulator",
+    "price": 147,
+    "agencyPrice": 297,
+    "paypalId": "PROD-8ED60396KD448271L",
+    "createTime": "2026-10-24T02:40:13Z"
+  },
+  {
+    "productId": "strategy-90-day-ops-sprint-board",
+    "title": "The 90-Day Marketing Operations Sprint Board",
+    "price": 67,
+    "agencyPrice": 137,
+    "paypalId": "PROD-8P790649GH2743141",
+    "createTime": "2026-10-24T02:40:13Z"
+  },
+  {
+    "productId": "strategy-b2b-client-acquisition-playbook",
+    "title": "B2B Client Acquisition Sales Playbook & Cold Outreach System",
+    "price": 89,
+    "agencyPrice": 179,
+    "paypalId": "PROD-0X476186D3640420P",
+    "createTime": "2026-10-24T02:40:13Z"
+  },
+  {
+    "productId": "strategy-client-portal-retention-template",
+    "title": "Agency Client Onboarding & Retention Portal Template",
+    "price": 97,
+    "agencyPrice": 197,
+    "paypalId": "PROD-09Y3062527762654A",
+    "createTime": "2026-10-24T02:40:14Z"
+  },
+  {
+    "productId": "strategy-fractional-cmo-playbook",
+    "title": "Fractional CMO 100-Day Executive Strategic Playbook",
+    "price": 197,
+    "agencyPrice": 397,
+    "paypalId": "PROD-46V937743P567794U",
+    "createTime": "2026-10-24T02:40:14Z"
+  },
+  {
+    "productId": "strategy-value-proposition-moat-matrix",
+    "title": "Enterprise Value Proposition & Competitive Moat Matrix",
+    "price": 79,
+    "agencyPrice": 159,
+    "paypalId": "PROD-1DM218387X637721U",
+    "createTime": "2026-10-24T02:40:15Z"
+  },
+  {
+    "productId": "auto-lead-triage-sms-blueprint",
+    "title": "The 5-Minute Lead Triage & Instant SMS Notification Blueprint",
+    "price": 127,
+    "agencyPrice": 247,
+    "paypalId": "PROD-02K30091BF984144S",
+    "createTime": "2026-10-24T02:40:15Z"
+  },
+  {
+    "productId": "auto-client-onboarding-folder-generator",
+    "title": "The New Client Onboarding & Automated Folder Generator",
+    "price": 97,
+    "agencyPrice": 197,
+    "paypalId": "PROD-17R38673GN357851H",
+    "createTime": "2026-10-24T02:40:16Z"
+  },
+  {
+    "productId": "auto-multi-rail-reconciliation-flow",
+    "title": "Multi-Rail Payment Reconciliation Flow (Make JSON)",
+    "price": 149,
+    "agencyPrice": 299,
+    "paypalId": "PROD-6UD79057J55396330",
+    "createTime": "2026-10-24T02:40:16Z"
+  },
+  {
+    "productId": "auto-missed-call-sms-recovery-engine",
+    "title": "Missed Call & Inactive Lead Instant SMS Recovery Engine",
+    "price": 119,
+    "agencyPrice": 239,
+    "paypalId": "PROD-07M554137L677364P",
+    "createTime": "2026-10-24T02:40:16Z"
+  },
+  {
+    "productId": "auto-lead-enrichment-apollo-pipeline",
+    "title": "Lead Enrichment & Apollo / Clearbit Pipeline Scenario (Make JSON)",
+    "price": 137,
+    "agencyPrice": 267,
+    "paypalId": "PROD-94N769798S953812M",
+    "createTime": "2026-10-24T02:40:17Z"
+  },
+  {
+    "productId": "auto-slack-deal-room-webhook",
+    "title": "Real-Time Slack Sales Deal Room & VIP Alert Webhook Blueprint",
+    "price": 89,
+    "agencyPrice": 179,
+    "paypalId": "PROD-2FV08292RB307770K",
+    "createTime": "2026-10-24T02:40:17Z"
+  },
+  {
+    "productId": "bi-looker-studio-kpi-dashboard",
+    "title": "The Executive Real-Time Marketing KPI Dashboard (Looker Studio)",
+    "price": 197,
+    "agencyPrice": 397,
+    "paypalId": "PROD-68A55299MS416761C",
+    "createTime": "2026-10-24T02:40:18Z"
+  },
+  {
+    "productId": "bi-monthly-client-report-generator",
+    "title": "The Monthly Client Marketing Report Generator",
+    "price": 49,
+    "agencyPrice": 99,
+    "paypalId": "PROD-3SM24293J2855393Y",
+    "createTime": "2026-10-24T02:40:18Z"
+  },
+  {
+    "productId": "bi-multi-touch-attribution-spreadsheet",
+    "title": "Multi-Touch Attribution & Customer LTV Spreadsheet Engine",
+    "price": 129,
+    "agencyPrice": 259,
+    "paypalId": "PROD-5X733171D9080421U",
+    "createTime": "2026-10-24T02:40:19Z"
+  },
+  {
+    "productId": "bi-cac-pipeline-velocity-tracker",
+    "title": "Agency Blended CAC & Pipeline Velocity Tracker",
+    "price": 89,
+    "agencyPrice": 179,
+    "paypalId": "PROD-52F47204LF385092K",
+    "createTime": "2026-10-24T02:40:19Z"
+  },
+  {
+    "productId": "bi-omnichannel-roas-dashboard",
+    "title": "Blended Omni-Channel Customer Journey & ROAS Looker Studio Dashboard",
+    "price": 187,
+    "agencyPrice": 377,
+    "paypalId": "PROD-7UB098678X564361W",
+    "createTime": "2026-10-24T02:40:19Z"
+  },
+  {
+    "productId": "bi-client-retention-mrr-waterfall",
+    "title": "Client Retention, Churn Prevention & MRR Waterfall Model",
+    "price": 119,
+    "agencyPrice": 239,
+    "paypalId": "PROD-51926299PP876910H",
+    "createTime": "2026-10-24T02:40:20Z"
+  }
+]
