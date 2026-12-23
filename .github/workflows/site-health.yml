@@ -1,0 +1,20 @@
+name: Website health check
+
+# When this fails, GitHub emails the person who last changed the schedule below.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: site-health
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/site-health.mjs https://2xcel.net

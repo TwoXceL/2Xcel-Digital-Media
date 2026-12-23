@@ -1,6 +1,1 @@
-{
-  "name": "2XceL Digital Media",
-  "description": "Digital Media Production & Marketing Strategy: Custom Web Design, Autonomous AI Sales Agents, and Next-Generation Digital Media by 2XceL Digital Media.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
+{"name":"2XceL Digital Media - Web \u0026 Service Architecture","description":"High-converting website specification, explicit page-per-service architecture, pricing calculators, and conversion copy framework for 2XceL Digital Media.","requestFramePermissions":[],"majorCapabilities":["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]}

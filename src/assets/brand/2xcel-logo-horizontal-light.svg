@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 160" width="100%" height="100%">
+  <!-- 2XceL Digital Media — Primary Horizontal Lockup (Light Background) -->
+  <g transform="translate(20, 30)">
+    <!-- Main Typographic Brandmark -->
+    <text x="0" y="80" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="88" font-weight="900" letter-spacing="-2">
+      <tspan fill="#E66136">2</tspan><tspan fill="#1896E7">X</tspan><tspan fill="#06243A">ce</tspan><tspan fill="#06243A" font-weight="800">L</tspan>
+    </text>
+
+    <!-- Precision Architectural Vertical Divider -->
+    <line x1="310" y1="12" x2="310" y2="88" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Subtitle Stack: Generous Agency Letter-Spacing -->
+    <g transform="translate(345, 20)">
+      <text x="0" y="26" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="19" font-weight="800" letter-spacing="11" fill="#06243A">DIGITAL MEDIA</text>
+      <text x="0" y="60" font-family="'Inter', -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="4.5" fill="#64748B">
+        STRATEGY <tspan fill="#E66136" font-weight="900">|</tspan> AUTOMATION <tspan fill="#1896E7" font-weight="900">|</tspan> GROWTH
+      </text>
+    </g>
+  </g>
+</svg>

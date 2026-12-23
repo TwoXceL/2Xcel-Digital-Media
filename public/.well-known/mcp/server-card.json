@@ -1,0 +1,43 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card/v1.json",
+  "name": "2XceL Digital Media MCP Gateway",
+  "description": "Autonomous growth infrastructure, custom web design, 24/7 AI voice receptionists, and live revenue analytics.",
+  "version": "1.0.0",
+  "homepage": "https://2xcel.net",
+  "endpoint": "https://2xcel.net/api/treg",
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": false
+  },
+  "tools": [
+    {
+      "name": "run_website_audit",
+      "description": "Inspect website mobile speed, ad tracking, after-hours phone coverage, and search readiness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Target website domain"
+          }
+        },
+        "required": ["domain"]
+      }
+    },
+    {
+      "name": "schedule_consultation",
+      "description": "Schedule a growth strategy call or review custom system pricing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Full name" },
+          "email": { "type": "string", "description": "Business email address" },
+          "phone": { "type": "string", "description": "Phone number" },
+          "notes": { "type": "string", "description": "Project overview" }
+        },
+        "required": ["name", "email"]
+      }
+    }
+  ]
+}

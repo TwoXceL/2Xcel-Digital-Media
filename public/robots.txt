@@ -1,4 +1,33 @@
+# AI Crawler Access Policy
+# Allow search-augmented crawlers that drive client citations and traffic
+
+Content-Signal: search=yes, ai-train=no
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# General search engines
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /crm/
+Disallow: /crm-portal-dist/
+Disallow: /checkout
+
+# Restrict aggressive scrapers
+User-agent: Bytespider
+Disallow: /
 
 Sitemap: https://2xcel.net/sitemap.xml

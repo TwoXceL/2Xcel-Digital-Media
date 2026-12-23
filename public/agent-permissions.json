@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-permissions.org/schema/v1.json",
+  "name": "2XceL Digital Media",
+  "website": "https://2xcel.net",
+  "version": "1.0.0",
+  "capabilities": {
+    "read_content": {
+      "allowed": true,
+      "preferred_endpoints": [
+        "/llms.txt",
+        "/llms-full.txt"
+      ]
+    },
+    "request_audit": {
+      "allowed": true,
+      "method": "POST",
+      "target": "/api/scanner",
+      "description": "Analyze domain for mobile speed, tracking, and phone response."
+    },
+    "schedule_consultation": {
+      "allowed": true,
+      "target": "https://2xcel.net/#book",
+      "description": "Book a strategic growth consultation."
+    }
+  },
+  "contact": {
+    "email": "support@2xcel.net"
+  }
+}

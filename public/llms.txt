@@ -1,31 +1,27 @@
 # 2XceL Digital Media
+> Strategy | Automation | Growth: Connected systems from click to close including custom web platforms, 24/7 AI voice receptionists, social media content engines, paid advertising, and real-time revenue dashboards.
 
-> 2XceL Digital Media is a digital agency that builds custom, high-converting websites with marketing engineered into the backend, deploys 24/7 AI sales agents, produces AI-generated cinematic ad content, and runs done-for-you marketing. Led by Executive Director Christian Cométe, the company equips mid-market businesses and entrepreneurs for the Agentic Web. Tagline: Strategy, Automation, Growth.
+## Core Growth Services
+- [Custom Web Design](https://2xcel.net/services/custom-web/): Custom-coded high-speed web platforms with built-in customer tracking and zero recurring software seat fees.
+- [24/7 AI Voice Receptionists](https://2xcel.net/services/ai-agents/): Intelligent phone assistants that answer overflow and after-hours calls on the first ring, eliminate missed leads, and book consultations.
+- [Social Media Authority Engine](https://2xcel.net/services/social-distribution/): Turn one monthly 60-minute interview into 30 edited short-form video reels and daily organic content distribution.
+- [Direct-Response Video Ad Production](https://2xcel.net/services/ad-video/): High-converting video ads featuring 3-second opening hooks produced for Meta, YouTube, and TikTok ad campaigns.
+- [Paid Search & Social Ad Management](https://2xcel.net/services/ad-management/): Managed Google Search and Meta ad campaigns with daily budget optimization and verified return on ad spend tracking.
+- [Fractional CMO & Offer Strategy](https://2xcel.net/services/enterprise-strategy/): Executive marketing direction, high-ticket offer restructuring, and 90-day growth execution roadmaps.
+- [60-Second Lead Response Automations](https://2xcel.net/services/automations-workflows/): Automated two-way text follow-up within 60 seconds of any new website inquiry to increase lead conversions up to 391%.
+- [Real-Time Revenue Dashboards](https://2xcel.net/services/business-intelligence/): Unified Looker Studio executive dashboards tracking ad spend, phone calls, and closed CRM revenue on one live screen.
 
-## Core Services
+## Systems & Tools
+- [Tech Stack & Lost Revenue Audit](https://2xcel.net/audit/): Instant diagnostic analyzing website loading speed, ad tracking, after-hours phone coverage, and search readiness.
+- [Transparent Pricing](https://2xcel.net/pricing/): Transparent pricing packages with zero monthly software seat fees and 100% code ownership.
+- [Digital Store & Blueprints](https://2xcel.net/store/): 17 operational blueprints, SOP checklists, and execution guides available for instant secure download.
 
-- [Custom Web Design](https://2xcel.net/#custom-web-design): Hand-coded, fast, SEO-optimized websites with real-time analytics, automated lead capture, and marketing backends that convert visitors 24/7. From $3,500.
-- [AI Agents & Automations](https://2xcel.net/#what-we-do): Voice agents that answer calls 24/7, lead scrapers, automated email/follow-up workflows, and custom chatbots. 25 prebuilt workplace agents across Customer Support, Sales, Marketing, Finance, HR, Operations, IT & Dev, and Specialized categories. $350 per agent; free base templates available.
-- [AI Video & Creative Content](https://2xcel.net/#media-section): AI-generated product videos, professional photos, custom branded content, and social-ready ad creative — cinematic quality without physical shoots. From $1,500.
-- [Done-For-You Marketing](https://2xcel.net/#pricing): Custom marketing strategy, ad campaigns, audience research and targeting, and monthly performance reporting. From $2,000/mo.
+## Company & Contact
+- [What We Do](https://2xcel.net/what-we-do/): Company overview, architectural approach, and client success outcomes.
+- [Our Work & Deployments](https://2xcel.net/our-work/): Real-world client case studies across legal, healthcare, real estate, and commercial service sectors.
+- [Contact & Strategy Booking](https://2xcel.net/contact/): Book a 30-minute growth strategy consultation with our architecture team or call +1 (403) 341-0083.
+- [Privacy Policy](https://2xcel.net/privacy/): Information handling, security, and client data protection practices.
+- [Terms of Service](https://2xcel.net/terms/): Commercial agreements, licensing, and client service terms.
 
-## Pricing
-
-- [Build Your Own Plan](https://2xcel.net/#pricing): Modular pricing — select core services and AI agents, price updates live. No contracts, cancel anytime. Most setups go live in 2–4 weeks. Free 30-minute consultation, no obligation.
-- Subscription tiers: Tier 1 (Complimentary Workspace Blueprints), Tier 2 (Core Growth & Implementation, $2,500), Tier 3 (Full Enterprise Infrastructure, custom).
-
-## Insights & Content
-
-- [The 2XceL Insights Lab](https://2xcel.net/#blog): Articles on AI sales infrastructure, marketing automation, and cinematic content strategy.
-
-## Contact
-
-- [Get Started](https://2xcel.net/#inquiries): Book a web design call or request a custom quote. Free 30-minute consultation.
-- LinkedIn: https://www.linkedin.com/company/2xcel-digital-media
-
-## Key Facts
-
-- Founder / Executive Director: Christian Cométe
-- Service area: Worldwide
-- Specialties: AI sales agents, custom web design, marketing automation, cinematic AI ad production
-- Differentiator: Websites are engineered with marketing and lead automation built into the backend, not passive brochure sites. Live-qualifying dialogs convert far higher than static contact forms.
+## Optional
+- [Full Machine Specifications](https://2xcel.net/llms-full.txt): Comprehensive technical specifications and service architecture breakdown for deep context models.

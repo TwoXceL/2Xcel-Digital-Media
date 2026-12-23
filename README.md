@@ -1,20 +1,10 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 2xcel.net
 
-# Run and deploy your AI Studio app
+The code behind [2xcel.net](https://2xcel.net). Hostinger builds and runs this branch.
 
-This contains everything you need to run your app locally.
+- `src/`: the website. `server.ts`: the server. `public/`: files served as they are.
+- `npm ci`, then `npm run build`, then `node dist/server.cjs` runs it locally.
+- `npm run test:security` checks the payment, download and access rules.
+- `.github/workflows/site-health.yml` checks the live site every 15 minutes.
 
-View your app in AI Studio: https://ai.studio/apps/f102bb18-66fa-442d-9552-c3be24e6f367
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+This repository is public. Never commit passwords, keys, customer leads or links to paid files. Those belong in Hostinger's environment variables; `.env.example` lists the names.
