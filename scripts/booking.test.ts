@@ -129,3 +129,16 @@ test('a bad email is refused, and a follow-up is never reported as sent', async 
   assert.match(String(toolResult.message), /NOT sent/);
   assert.equal(visitorReceipt?.title, 'Follow-Up Requested');
 });
+
+test('Elliot knows every add-on and its price, and the 10% credit never applies to them', async () => {
+  const { ADD_ON_SERVICES } = await import('../src/services/addOnServices');
+  const { ELLIOT_SYSTEM_INSTRUCTION } = await import('../src/services/elliotPrompt');
+  assert.equal(ADD_ON_SERVICES.length, 7);
+  for (const s of ADD_ON_SERVICES) assert.ok(ELLIOT_SYSTEM_INSTRUCTION.includes(`**${s.name}**: ${s.price}`), s.name);
+  const credit = (targetService: string) =>
+    executeElliotTool('issue_fast_action_voucher', { recipientName: 'Credit Test', email: 'credit@example.com', targetService });
+  for (const name of [...ADD_ON_SERVICES.map((s) => s.name), 'Owner Dashboard']) {
+    assert.equal((await credit(name)).toolResult.eligible, false, name);
+  }
+  assert.equal((await credit('Business Scoreboard')).toolResult.eligible, true);
+});

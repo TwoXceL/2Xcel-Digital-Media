@@ -7,6 +7,7 @@ import {
   saveLeadToCompCrm,
   triggerAutomatedFollowup,
 } from './compCrmService.js';
+import { ADD_ON_SERVICES } from './addOnServices';
 import { ELLIOT_SYSTEM_INSTRUCTION } from './elliotPrompt';
 
 export { ELLIOT_SYSTEM_INSTRUCTION };
@@ -163,7 +164,7 @@ export const ELLIOT_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
         topic: {
           type: Type.STRING,
           description:
-            'Topic to look up: "core_services", "digital_storefront", "billing_and_payments", "guarantees", "faq_objections", or "lead_protocol".',
+            'Topic to look up: "core_services", "entry_level_and_assessments", "add_on_services", "digital_storefront", "billing_and_payments", "guarantees", "faq_objections", or "lead_protocol".',
         },
       },
       required: ['topic'],
@@ -326,6 +327,10 @@ const KNOWLEDGE_CATALOG: Record<string, Record<string, unknown>> = {
       '24/7 Inbound Phone Assistant: $1,999 setup + $349/month.',
       'Custom Multi-Page Website: $3,499 one-time.',
     ],
+  },
+  add_on_services: {
+    section: 'Smaller Add-On Services (no 10% credit)',
+    services: ADD_ON_SERVICES,
   },
   digital_storefront: {
     section: 'Ready-to-Use Downloadable Guides & Templates',

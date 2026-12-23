@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { dataPath } from './dataPath';
+import { isAddOnService } from './addOnServices';
 import { consultationSlots, findSlot, SLOT_MINUTES, type ConsultationSlot } from './consultationSlots';
 import { createMeeting, getBusyTimes, isMacroConfigured, saveMacroContact } from './macro';
 
@@ -1227,7 +1228,13 @@ export async function issueFastActionVoucher(input: IssueFastActionVoucherInput)
     .join(' ')
     .trim();
 
-  const eligibility = evaluateFastActionServiceEligibility(combinedServiceContext);
+  const eligibility: ServiceEligibilityResult = isAddOnService(input.targetService || '')
+    ? {
+        eligible: false,
+        matchedServiceName: input.targetService!,
+        ineligibleReason: 'The 10% Fast-Action credit does not apply to the smaller add-on services.',
+      }
+    : evaluateFastActionServiceEligibility(combinedServiceContext);
 
   // CRITICAL GUARDRAIL: Never issue a 10% Fast-Action voucher for ineligible monthly-only services!
   if (!eligibility.eligible) {
