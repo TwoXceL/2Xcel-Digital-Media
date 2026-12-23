@@ -7,7 +7,7 @@ import {
   saveLeadToCompCrm,
   triggerAutomatedFollowup,
 } from './compCrmService.js';
-import { ADD_ON_SERVICES } from './addOnServices';
+import { OFFERED_ADD_ONS } from './addOnServices';
 import { ELLIOT_SYSTEM_INSTRUCTION } from './elliotPrompt';
 
 export { ELLIOT_SYSTEM_INSTRUCTION };
@@ -330,7 +330,7 @@ const KNOWLEDGE_CATALOG: Record<string, Record<string, unknown>> = {
   },
   add_on_services: {
     section: 'Smaller Add-On Services (no 10% credit)',
-    services: ADD_ON_SERVICES,
+    services: OFFERED_ADD_ONS,
   },
   digital_storefront: {
     section: 'Ready-to-Use Downloadable Guides & Templates',

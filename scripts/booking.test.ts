@@ -130,11 +130,11 @@ test('a bad email is refused, and a follow-up is never reported as sent', async 
   assert.equal(visitorReceipt?.title, 'Follow-Up Requested');
 });
 
-test('Elliot knows every add-on and its price, and the 10% credit never applies to them', async () => {
-  const { ADD_ON_SERVICES } = await import('../src/services/addOnServices');
+test('Elliot offers only the two chosen add-ons, and the 10% credit never applies to any of them', async () => {
+  const { ADD_ON_SERVICES, OFFERED_ADD_ONS } = await import('../src/services/addOnServices');
   const { ELLIOT_SYSTEM_INSTRUCTION } = await import('../src/services/elliotPrompt');
-  assert.equal(ADD_ON_SERVICES.length, 7);
-  for (const s of ADD_ON_SERVICES) assert.ok(ELLIOT_SYSTEM_INSTRUCTION.includes(`**${s.name}**: ${s.price}`), s.name);
+  assert.deepEqual(OFFERED_ADD_ONS.map((s) => s.name), ['Lead Response Assessment', 'Speed to Lead']);
+  for (const s of ADD_ON_SERVICES) assert.equal(ELLIOT_SYSTEM_INSTRUCTION.includes(`**${s.name}**: ${s.price}`), OFFERED_ADD_ONS.includes(s), s.name);
   const credit = (targetService: string) =>
     executeElliotTool('issue_fast_action_voucher', { recipientName: 'Credit Test', email: 'credit@example.com', targetService });
   for (const name of [...ADD_ON_SERVICES.map((s) => s.name), 'Owner Dashboard']) {

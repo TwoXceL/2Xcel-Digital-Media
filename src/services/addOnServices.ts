@@ -1,11 +1,12 @@
-/** Smaller services Elliot can offer next to the eight main ones. This list is the only place their prices live. */
-export const ADD_ON_SERVICES = [
+/** Smaller services next to the eight main ones. This list is the only place their prices live. Elliot offers only the ones with a `say` line. */
+export const ADD_ON_SERVICES: { name: string; price: string; goesWith: string; need: string; what: string; say?: string }[] = [
   {
     name: 'Lead Response Assessment',
     price: '$999 one-time',
     goesWith: '24/7 AI Voice Agents, Business Automations',
     need: 'thinks inquiries are slipping through',
     what: 'For 7 days we act like a customer on your web forms, chat, and booking, then score how fast and how often you got back to us. We always get written permission before testing.',
+    say: 'A lot of businesses don\'t know how many inquiries they miss, so we test it. With your written permission, we pose as a customer for 7 days and try your web forms, your chat, and your booking. Then we show you how long each reply took and which ones never got answered.',
   },
   {
     name: 'Call Scorecards',
@@ -48,8 +49,11 @@ export const ADD_ON_SERVICES = [
     goesWith: 'Business Automations, Custom Websites',
     need: 'is slow to reply to new inquiries',
     what: 'Built to text new inquiries within about 60 seconds, save them to your customer list, and alert you.',
+    say: 'How long does it take you to get back to someone new? We can set it up so they get a text in about 60 seconds. It saves them to your customer list and lets you know to follow up.',
   },
 ];
+
+export const OFFERED_ADD_ONS = ADD_ON_SERVICES.filter((s) => s.say);
 
 /** The 10% kickoff credit has no approved amounts for these, including the dashboard we do not sell yet. */
 export const isAddOnService = (service: string) =>
