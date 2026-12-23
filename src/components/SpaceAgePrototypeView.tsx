@@ -1636,7 +1636,7 @@ export const SpaceAgePrototypeView: React.FC<SpaceAgePrototypeViewProps> = ({
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[56px] font-extrabold font-exo tracking-normal text-white leading-[1.18] drop-shadow-md text-center max-w-5xl mx-auto">
-            Strategy, Automation, and Growth<br className="hidden sm:inline" /> Built to Scale Your Business
+            Strategy, Automation, Growth<br className="hidden sm:inline" /> Built to Scale Your Business
           </h1>
 
           <p className="text-xl sm:text-2xl lg:text-[24px] text-slate-100 font-normal max-w-3xl mx-auto leading-relaxed text-center [text-wrap:balance] drop-shadow">
